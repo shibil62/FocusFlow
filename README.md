@@ -1,29 +1,103 @@
 # FocusFlow
 
-A native Windows app that puts your calendar, tasks and a focus timer in one place. Built with C# and WPF: no browser engine, no Java, no background server.
+A native Windows productivity app that brings your calendar, tasks, and focus timer together in one place.
 
-**Features:** dashboard with deadline intelligence, calendar (day / week / month / agenda, drag to create and move), tasks with subtasks and recurrence, Power Mode focus timer, analytics, a desktop widget, tray reminders, colour themes with light and dark, backup and export (CSV / JSON). Everything is stored locally in `%APPDATA%\FocusFlow`.
+**Built with C# and WPF**, FocusFlow is designed for a fast, native Windows experience — no browser engine, Java runtime, or background server required.
 
-**Shortcuts:** Ctrl+N new task, Ctrl+K search, Ctrl+T today, Ctrl+D light/dark (Classic theme), Ctrl+B sidebar, Ctrl+1..7 pages, Ctrl+, settings, Ctrl+Z undo, F1 help.
+## Features
+
+- **Dashboard** — Overview of your tasks and upcoming deadlines.
+- **Calendar** — Day, week, month, and agenda views, with drag-to-create and drag-to-move support.
+- **Task management** — Tasks, subtasks, and recurring tasks.
+- **Power Mode** — Focus timer for distraction-free work sessions.
+- **Analytics** — Track your productivity and progress.
+- **Desktop widget** — Keep important information accessible.
+- **Tray reminders** — Get reminders directly from the Windows system tray.
+- **Themes** — Light and dark colour themes.
+- **Backup and export** — Back up your data and export it as CSV or JSON.
+
+All data is stored locally on your computer in `%APPDATA%\FocusFlow`.
+
+## Keyboard Shortcuts
+
+| Shortcut | Action |
+|---|---|
+| `Ctrl + N` | New task |
+| `Ctrl + K` | Search |
+| `Ctrl + T` | Go to today |
+| `Ctrl + D` | Toggle light/dark mode (Classic theme) |
+| `Ctrl + B` | Toggle sidebar |
+| `Ctrl + 1–7` | Switch pages |
+| `Ctrl + ,` | Settings |
+| `Ctrl + Z` | Undo |
+| `F1` | Help |
 
 ## Download
-Get `FocusFlow.exe` (portable) or the `.msi` installer from the Releases page. Windows 10 (1809) or newer, 64-bit. Nothing else to install.
 
-## Build from source
-Requires the [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0). For the MSI, also [WiX Toolset v3.14](https://github.com/wixtoolset/wix3/releases).
+Download the latest version from **[GitHub Releases](https://github.com/shibil62/FocusFlow/releases)**.
 
-```
+Available builds:
+- **FocusFlow.exe** — Portable Windows executable.
+- **MSI Installer** — Standard Windows installation package.
+
+**Requirements:** Windows 10 (version 1809 or newer), 64-bit.
+
+No additional runtime installation is required.
+
+## Build from Source
+
+### Requirements
+
+- [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0)
+- [WiX Toolset v3.14](https://github.com/wixtoolset/wix3/releases) — required only for building the MSI installer.
+
+### Build
+
+Run the following command from the project root:
+
+```cmd
 build.cmd
 ```
-Output: `dist\FocusFlow.exe` and `dist\FocusFlow-1.0.0-x64.msi`. To change the version, edit `Version` in `src/FocusFlow.App/FocusFlow.App.csproj` and `VER` in `installer/build-msi.cmd`.
 
-Run during development: `dotnet run --project src\FocusFlow.App` (Debug builds use `%APPDATA%\FocusFlow-Dev`, never your real data).
+Build outputs are placed in the `dist` directory.
 
-## Releasing on GitHub
-Push a tag such as `v1.0.0`; the workflow in `.github/workflows` builds the exe and MSI and attaches them to a release.
+### Run During Development
 
-## Layout
-`src/FocusFlow.Core` holds the logic (data, services, calendar and theme maths). `src/FocusFlow.App` holds the WPF interface. `installer/` holds the MSI definition.
+```cmd
+dotnet run --project src\FocusFlow.App
+```
+
+Debug builds use `%APPDATA%\FocusFlow-Dev`, keeping development data separate from your normal FocusFlow data.
+
+## Project Structure
+
+```text
+FocusFlow/
+├── .github/
+│   └── workflows/
+├── installer/
+├── src/
+│   ├── FocusFlow.App/
+│   └── FocusFlow.Core/
+├── FocusFlow.sln
+├── build.cmd
+├── README.md
+└── LICENSE
+```
+
+- **FocusFlow.App** — The WPF user interface.
+- **FocusFlow.Core** — Core application logic, data handling, services, calendar, and theme functionality.
+- **installer** — MSI installer configuration.
+- **.github/workflows** — GitHub Actions build and release automation.
+
+## Releasing
+
+Push a version tag such as `v2.0.0` to trigger the GitHub Actions release workflow. The workflow builds the Windows executable and MSI installer and attaches the generated files to the release.
+
+## Data & Privacy
+
+FocusFlow stores application data locally on your Windows computer. It does not require an account, cloud synchronisation, or a background server.
 
 ## Licence
-MIT, see `LICENSE`.
+
+Released under the [MIT License](LICENSE).
