@@ -1,22 +1,7 @@
-# Build output
-target/
-build/
+bin/
+obj/
+publish/
 dist/
-
-# IDE files
-.idea/
-*.iml
-.vscode/
-.classpath
-.project
-.settings/
-
-# OS files
-Thumbs.db
-.DS_Store
-
-# Never commit personal data or logs
-*.db
-*.db-wal
-*.db-shm
-error.log
+build/
+.vs/
+*.user
